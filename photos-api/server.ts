@@ -5,6 +5,19 @@ import redis from "redis";
 const API_URL = "https://jsonplaceholder.typicode.com";
 const PORT = process.env.PORT ?? 3000;
 
+/**
+ * Redis client.
+ *
+ * With no options, it connects to the local Redis server (localhost:6379).
+ * Deployed environments (dev, staging, production) each have their own Redis,
+ * so pass that environment's URL, ideally from an environment variable:
+ *
+ * @example
+ * redis.createClient({ url: process.env.REDIS_URL });
+ * // REDIS_URL=redis://username:password@host:port (rediss:// for TLS)
+ *
+ * The URL can contain a password, so keep it out of the code and out of git.
+ */
 const redisClient = redis.createClient();
 const DEFAULT_EXPIRATION = 3600;
 await redisClient.connect();
